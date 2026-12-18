@@ -1,10 +1,11 @@
-
 from sqlalchemy import create_engine
 from sqlalchemy.engine import URL
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy.orm import sessionmaker, DeclarativeBase
 
 from app.config import settings
 
+class Base(DeclarativeBase):
+    pass
 
 DATABASE_URL = URL.create(
     drivername="postgresql+psycopg",
@@ -34,4 +35,4 @@ def get_db():
         yield db
     finally:
         db.close()
-        
+
