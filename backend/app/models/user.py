@@ -2,7 +2,7 @@ import uuid
 
 from sqlalchemy import String, Text, DateTime, Uuid, func
 from sqlalchemy.orm import Mapped, mapped_column
-
+from datetime import datetime
 from app.database import Base
 
 class User(Base):
@@ -28,5 +28,18 @@ email : Mapped[str] = mapped_column(
 
 password_hash: Mapped[str] = mapped_column(
     Text,
+    nullable=False
+)
+
+created_at: Mapped[DateTime] = mapped_column(
+    DateTime(timezone=True),
+    server_default=func.now(),
+    nullable=False
+)
+
+update_at: Mapped[DateTime] = mapped_column(
+    DateTime(timnezone=True),
+    server_default=func.now(),
+    onupdate=func.now(),
     nullable=False
 )
