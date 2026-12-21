@@ -25,3 +25,8 @@ email : Mapped[str] = mapped_column(
     unique=True,
     nullable=False
 )
+
+password_hash: Mapped[str] = mapped_column(
+    Text,
+    nullable=False
+)
