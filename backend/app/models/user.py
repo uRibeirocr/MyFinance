@@ -19,3 +19,9 @@ name: Mapped[str] = mapped_column(
     String(100),
     nullable=False
 )
+
+email : Mapped[str] = mapped_column(
+    String(150),
+    unique=True,
+    nullable=False
+)
