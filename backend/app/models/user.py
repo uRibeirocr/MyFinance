@@ -14,3 +14,8 @@ id: Mapped[uuid.UUID] = mapped_column(
     default=uuid.uuid4,
     server_default=func.gen_random_uuid()
 )
+
+name: Mapped[str] = mapped_column(
+    String(100),
+    nullable=False
+)
